@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeliveryFlow — Sistema de Gestión Gastronómica & Delivery</title>
+    <meta name="description" content="Gestiona tus pedidos, clientes, productos, repartidores y ventas en tiempo real con la velocidad y diseño de Rappi.">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator (Outside of the ordinary) -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Toast Container for alerts -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Backdrop glowing auroras for visual depth -->
+    <div class="glow-aurora aurora-1"></div>
+    <div class="glow-aurora aurora-2"></div>
+
+    <!-- ==========================================================================
+       0. UTILITY TOPBAR (B2B STANDARDS)
+       ========================================================================== -->
+    <div class="topbar">
+        <div>
+            <a href="javascript:void(0)" onclick="alert('Redirigiendo a DeliveryFlow Empresas')">DeliveryFlow para Empresas</a>
+            <span style="margin: 0 8px; color: #334155;">|</span>
+            <span>Envío gratis en tus primeros 15 días con Prime Pro</span>
+        </div>
+        <div class="topbar-right">
+            <span>Soporte Corporate: <a href="tel:+51999888777">+51 999 888 777</a></span>
+            <span style="margin: 0 8px; color: #334155;">|</span>
+            <a href="javascript:void(0)" onclick="alert('Seleccionar País (Perú)')">PE (S/.)</a>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       1. HEADER (DE-CLUTTERED & SPACIOUS)
+       ========================================================================== -->
+    <header id="header">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <a href="#" class="logo">
+                <img src="assets/brand_logo.png" alt="DeliveryFlow Logo">
+                <span>Delivery<span class="gradient-text-red">Flow</span></span>
+            </a>
+        </div>
+
+        <!-- Centered Search bar -->
+        <div class="header-search">
+            <i data-lucide="search"></i>
+            <input type="text" placeholder="Buscar platos, categorías..." onfocus="scrollToElement('dashboard')">
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Inicio</a></li>
+            <li><a href="#modules">Módulos</a></li>
+            <li><a href="#star-dishes">Platos Estrella</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#flow">Flujo</a></li>
+            <li><a href="#testimonials">Testimonios</a></li>
+            <li><a href="#reports">Reportes</a></li>
+        </ul>
+
+        <div class="header-actions">
+            <!-- Shopping Cart Indicator -->
+            <button class="cart-indicator" onclick="switchDashboardTab('productos')" title="Ver carrito de compras">
+                <i data-lucide="shopping-cart" style="width: 20px; height: 20px;"></i>
+                <div class="cart-badge" id="cartCount">0</div>
+            </button>
+            
+            <button class="btn btn-black" onclick="triggerAccessModal()" style="padding: 8px 16px; font-size:12px;">Iniciar Sesión</button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Menu principal">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+       2. HERO SECTION + PROMO CAROUSEL
+       ========================================================================== -->
+    <section class="hero" id="hero">
+        <div class="hero-content reveal">
+            <h1>Todo lo que tu restaurante necesita para <span class="gradient-text-red">entregar a tiempo</span></h1>
+            <p>La plataforma operativa definitiva para locales de comida. Controla comandas, asigna despachos, rastrea motorizados en tiempo real y analiza reportes automatizados.</p>
+            
+            <!-- Search Container -->
+            <div class="hero-search-box">
+                <i data-lucide="search" style="width: 20px; height: 20px;"></i>
+                <input type="text" placeholder="Buscar tiendas, platos, hamburguesas, pollos..." onfocus="scrollToElement('dashboard')">
+                <button class="btn btn-primary" onclick="scrollToElement('dashboard')" style="padding: 10px 24px;">Buscar</button>
+            </div>
+
+            <!-- Category Circles -->
+            <div style="font-size: 11px; font-weight: 800; color: var(--rappi-black); margin-bottom: 12px; text-transform: uppercase; letter-spacing:0.05em;">Categorías del Restaurante</div>
+            <div class="hero-categories">
+                <div class="category-item" onclick="filterMenuByCategory('Pollo')">
+                    <div class="category-icon-wrapper">
+                        <img src="assets/dish_chicken.png" alt="Pollo">
+                    </div>
+                    <span>Pollo a la Brasa</span>
+                </div>
+                <div class="category-item" onclick="filterMenuByCategory('Burgers')">
+                    <div class="category-icon-wrapper">
+                        <img src="assets/dish_burger.png" alt="Burgers">
+                    </div>
+                    <span>Hamburguesas</span>
+                </div>
+                <div class="category-item" onclick="filterMenuByCategory('Piqueos')">
+                    <div class="category-icon-wrapper">
+                        <img src="assets/dish_pizza.png" alt="Pizza">
+                    </div>
+                    <span>Pizzas & Piqueos</span>
+                </div>
+                <div class="category-item" onclick="filterMenuByCategory('')">
+                    <div class="category-icon-wrapper" style="background: rgba(255, 68, 31, 0.05); color: var(--rappi-red);">
+                        <i data-lucide="layout-grid" style="width: 24px; height: 24px;"></i>
+                    </div>
+                    <span>Ver Todo</span>
+                </div>
+            </div>
+
+            <!-- PROMO CAROUSEL SLIDER -->
+            <div class="hero-carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide" onclick="alert('Promo Prime Week Aplicada!')">
+                        <img src="assets/promo_prime.png" alt="Promo Prime">
+                        <div class="carousel-overlay">
+                            <h3>RappiPrime Week</h3>
+                            <p>Envío GRATIS en restaurantes seleccionados.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide" onclick="alert('Promo Office Lunch Aplicada!')">
+                        <img src="assets/promo_office.png" alt="Promo Office">
+                        <div class="carousel-overlay">
+                            <h3>Lunch Corporativo</h3>
+                            <p>Almuerzos para oficinas con 30% de descuento diario.</p>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide" onclick="alert('Promo Pizza Fest Aplicada!')">
+                        <img src="assets/dish_pizza.png" alt="Promo Pizza">
+                        <div class="carousel-overlay">
+                            <h3>Promo Pizza Fest</h3>
+                            <p>Duplica tus pedidos los días sábados.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Dots indicators -->
+                <div class="carousel-dots" id="carouselDots">
+                    <div class="carousel-dot active" onclick="gotoSlide(0)"></div>
+                    <div class="carousel-dot" onclick="gotoSlide(1)"></div>
+                    <div class="carousel-dot" onclick="gotoSlide(2)"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual reveal" style="transition-delay: 150ms;">
+            <div class="courier-glow-glow"></div>
+            <div class="courier-img-wrapper">
+                <img src="assets/hero_courier.png" alt="Courier DeliveryFlow">
+            </div>
+
+            <!-- Floating orbit badges -->
+            <div class="courier-orbit-card coc-1">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; animation: pulse-dot-red 2s infinite;"></div>
+                <span>Motorizado en ruta - PED-1024</span>
+            </div>
+            <div class="courier-orbit-card coc-2">
+                <i data-lucide="star" style="color: var(--rappi-yellow); fill: var(--rappi-yellow); width: 14px; height: 14px;"></i>
+                <span style="font-weight:800;">4.9 de Calificación</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       3. SECCIÓN DE MÓDULOS (CORPORATE STYLE)
+       ========================================================================== -->
+    <section class="modules-section" id="modules">
+        <div class="section-header reveal">
+            <span class="badge badge-light">B2B Logística</span>
+            <h2>Arquitectura de Control Operativo Gastronómico</h2>
+            <p>Módulos logísticos integrados para centralizar comanda, automatizar despachos e incrementar la rentabilidad de tu cadena de valor.</p>
+        </div>
+
+        <div class="modules-grid reveal">
+            <!-- Module 1 -->
+            <div class="module-card" onclick="switchDashboardTab('pedidos')">
+                <div class="module-icon-box">
+                    <i data-lucide="package-check"></i>
+                </div>
+                <h3>Gestión de pedidos</h3>
+                <p>Recibe e ingresa comandas al sistema de forma instantánea. Controla cobros y despachos.</p>
+            </div>
+            <!-- Module 2 -->
+            <div class="module-card" onclick="switchDashboardTab('clientes')">
+                <div class="module-icon-box">
+                    <i data-lucide="users"></i>
+                </div>
+                <h3>Directorio de Clientes</h3>
+                <p>Almacena direcciones recurrentes, datos de facturación e historial de compras.</p>
+            </div>
+            <!-- Module 3 -->
+            <div class="module-card" onclick="switchDashboardTab('productos')">
+                <div class="module-icon-box">
+                    <i data-lucide="utensils-crosses"></i>
+                </div>
+                <h3>Menú Digital</h3>
+                <p>Edita fotos, categorías, precios y maneja el stock de ingredientes en tiempo real.</p>
+            </div>
+            <!-- Module 4 -->
+            <div class="module-card" onclick="switchDashboardTab('repartidores')">
+                <div class="module-icon-box">
+                    <i data-lucide="bike"></i>
+                </div>
+                <h3>Motorizados</h3>
+                <p>Supervisa repartidores disponibles, calcula comisiones y mide tiempos de entrega.</p>
+            </div>
+            <!-- Module 5 -->
+            <div class="module-card" onclick="scrollToElement('flow')">
+                <div class="module-icon-box">
+                    <i data-lucide="map"></i>
+                </div>
+                <h3>Rastreo en Ruta</h3>
+                <p>Visualiza el progreso físico del repartidor en el mapa de despacho.</p>
+            </div>
+            <!-- Module 6 -->
+            <div class="module-card" onclick="switchDashboardTab('pagos')">
+                <div class="module-icon-box">
+                    <i data-lucide="credit-card"></i>
+                </div>
+                <h3>Caja y Cuadre</h3>
+                <p>Filtra y agrupa montos ingresados según métodos de pago (Yape, Plin, efectivo).</p>
+            </div>
+            <!-- Module 7 -->
+            <div class="module-card" onclick="switchDashboardTab('reportes')">
+                <div class="module-icon-box">
+                    <i data-lucide="bar-chart-3"></i>
+                </div>
+                <h3>Reportes de Venta</h3>
+                <p>Gráficos detallados del volumen diario de comandas y platos de alta rotación.</p>
+            </div>
+            <!-- Module 8 -->
+            <div class="module-card" onclick="switchDashboardTab('configuracion')">
+                <div class="module-icon-box">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h3>Seguridad</h3>
+                <p>Administración y permisos por roles de cajero, cocinero y administrador general.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       3.5. NEW SECTION: NUESTRA CARTA PREMIUM (STAR DISHES ON THE OUTSIDE)
+       ========================================================================== -->
+    <section class="star-dishes-section" id="star-dishes" style="padding: 80px 6%; background: var(--rappi-white); position:relative; overflow:hidden;">
+        <div class="section-header reveal">
+            <span class="badge badge-light">Favoritos de Clientes</span>
+            <h2>Los Platos Estrella de la Semana</h2>
+            <p>Los platos más pedidos e integrados dentro del sistema. Visualiza precios, comisiones y estados de comanda.</p>
+        </div>
+
+        <div class="dishes-grid reveal" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1100px; margin: 0 auto;">
+            <!-- Dish 1 -->
+            <div class="dish-card-outside" style="background:var(--rappi-grey-bg); border-radius: 20px; overflow:hidden; border:1px solid var(--border-light); transition: var(--transition-normal); cursor:pointer;" onclick="switchDashboardTab('productos')">
+                <div style="height:200px; overflow:hidden; position:relative;">
+                    <img src="assets/dish_chicken.png" alt="Pollo a la Brasa" style="width:100%; height:100%; object-fit:cover; transition: var(--transition-normal);">
+                    <span class="badge badge-prime" style="position:absolute; top:12px; left:12px;">Top #1 Ventas</span>
+                </div>
+                <div style="padding: 24px;">
+                    <h3 style="font-size: 18px; font-weight:800; margin-bottom: 8px;">Pollo a la Brasa Familiar</h3>
+                    <p style="font-size: 13px; line-height: 1.5; margin-bottom:16px;">Delicioso pollo a la brasa dorado, acompañado con papas fritas crujientes y cremas artesanales.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size: 18px; font-weight:800; color:var(--rappi-red);">S/ 42.00</span>
+                        <span style="font-size: 11px; font-weight:700; color:#10B981; background:rgba(16,185,129,0.1); padding: 4px 10px; border-radius:100px;">Comisión: S/ 0.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dish 2 -->
+            <div class="dish-card-outside" style="background:var(--rappi-grey-bg); border-radius: 20px; overflow:hidden; border:1px solid var(--border-light); transition: var(--transition-normal); cursor:pointer;" onclick="switchDashboardTab('productos')">
+                <div style="height:200px; overflow:hidden; position:relative;">
+                    <img src="assets/dish_burger.png" alt="Hamburguesa Doble" style="width:100%; height:100%; object-fit:cover; transition: var(--transition-normal);">
+                    <span class="badge badge-light" style="position:absolute; top:12px; left:12px; background:var(--rappi-yellow); color:var(--rappi-black);">Recomendado</span>
+                </div>
+                <div style="padding: 24px;">
+                    <h3 style="font-size: 18px; font-weight:800; margin-bottom: 8px;">Hamburguesa Clásica Doble</h3>
+                    <p style="font-size: 13px; line-height: 1.5; margin-bottom:16px;">Carne 100% de res a la parrilla, queso cheddar derretido, tomate y lechuga en pan brioche.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size: 18px; font-weight:800; color:var(--rappi-red);">S/ 18.50</span>
+                        <span style="font-size: 11px; font-weight:700; color:#10B981; background:rgba(16,185,129,0.1); padding: 4px 10px; border-radius:100px;">Prime Benefit</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dish 3 -->
+            <div class="dish-card-outside" style="background:var(--rappi-grey-bg); border-radius: 20px; overflow:hidden; border:1px solid var(--border-light); transition: var(--transition-normal); cursor:pointer;" onclick="switchDashboardTab('productos')">
+                <div style="height:200px; overflow:hidden; position:relative;">
+                    <img src="assets/dish_pizza.png" alt="Pizza Pepperoni" style="width:100%; height:100%; object-fit:cover; transition: var(--transition-normal);">
+                    <span class="badge badge-light" style="position:absolute; top:12px; left:12px; background:var(--rappi-black); color:var(--rappi-white);">Fiestero</span>
+                </div>
+                <div style="padding: 24px;">
+                    <h3 style="font-size: 18px; font-weight:800; margin-bottom: 8px;">Pizza Pepperoni Familiar</h3>
+                    <p style="font-size: 13px; line-height: 1.5; margin-bottom:16px;">Masa artesanal delgada, salsa de tomate de la casa, abundante mozzarella y rodajas de pepperoni.</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span style="font-size: 18px; font-weight:800; color:var(--rappi-red);">S/ 28.00</span>
+                        <span style="font-size: 11px; font-weight:700; color:#10B981; background:rgba(16,185,129,0.1); padding: 4px 10px; border-radius:100px;">Promo 2x1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       4. SECCIÓN DASHBOARD OPERATIVO (MERCHANT PORTAL)
+       ========================================================================== -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="section-header reveal">
+            <span class="badge badge-light" style="color: var(--rappi-black); border-color: var(--rappi-black);">Merchant Dashboard</span>
+            <h2>Consola de Control del Restaurante</h2>
+            <p>Simula ingresos, despacha comandas, asigna motorizados y visualiza los indicadores. Haz clic en los botones para interactuar.</p>
+        </div>
+
+        <div class="dashboard-container reveal">
+            <!-- Sidebar -->
+            <aside class="db-sidebar">
+                <div>
+                    <div class="db-logo">
+                        <img src="assets/brand_logo.png" alt="Logo">
+                        <span>Merchant Portal</span>
+                    </div>
+                    <ul class="db-menu">
+                        <li class="db-menu-item active" id="dbTabBtn-dashboard">
+                            <a href="javascript:void(0)" onclick="switchDashboardTab('dashboard')">
+                                <i data-lucide="layout-dashboard" style="width: 16px; height: 16px;"></i>
+                                Panel General
+                            </a>
+                        </li>
+                        <li class="db-menu-item" id="dbTabBtn-pedidos">
+                            <a href="javascript:void(0)" onclick="switchDashboardTab('pedidos')">
+                                <i data-lucide="package" style="width: 16px; height: 16px;"></i>
+                                Comandas Activas
+                            </a>
+                        </li>
+                        <li class="db-menu-item" id="dbTabBtn-clientes">
+                            <a href="javascript:void(0)" onclick="switchDashboardTab('clientes')">
+                                <i data-lucide="users" style="width: 16px; height: 16px;"></i>
+                                Clientes Fieles
+                            </a>
+                        </li>
+                        <li class="db-menu-item" id="dbTabBtn-productos">
+                            <a href="javascript:void(0)" onclick="switchDashboardTab('productos')">
+                                <i data-lucide="utensils" style="width: 16px; height: 16px;"></i>
+                                Catálogo Carta
+                            </a>
+                        </li>
+                        <li class="db-menu-item" id="dbTabBtn-repartidores">
+                            <a href="javascript:void(0)" onclick="switchDashboardTab('repartidores')">
+                                <i data-lucide="bike" style="width: 16px; height: 16px;"></i>
+                                Flota Repartidores
+                            </a>
+                        </li>
+                        <li class="db-menu-item" id="dbTabBtn-pagos">
+                            <a href="javascript:void(0)" onclick="switchDashboardTab('pagos')">
+                                <i data-lucide="credit-card" style="width: 16px; height: 16px;"></i>
+                                Caja Diario
+                            </a>
+                        </li>
+                        <li class="db-menu-item" id="dbTabBtn-reportes">
+                            <a href="javascript:void(0)" onclick="switchDashboardTab('reportes')">
+                                <i data-lucide="bar-chart-3" style="width: 16px; height: 16px;"></i>
+                                Métricas y Ventas
+                            </a>
+                        </li>
+                        <li class="db-menu-item" id="dbTabBtn-configuracion">
+                            <a href="javascript:void(0)" onclick="switchDashboardTab('configuracion')">
+                                <i data-lucide="settings" style="width: 16px; height: 16px;"></i>
+                                Configuración
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="db-menu-footer">
+                    <div class="db-user-avatar">PT</div>
+                    <div class="db-user-info">
+                        <h4>Pollería DeliveryFlow</h4>
+                        <span>Socio Prime Gold</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Panel Content -->
+            <main class="db-main">
+                <!-- Topbar -->
+                <div class="db-topbar">
+                    <div class="db-search">
+                        <i data-lucide="search" style="width: 16px; height: 16px;"></i>
+                        <input type="text" id="dbSearchInput" placeholder="Buscar pedidos, clientes, repartidores..." oninput="handleDbSearch()">
+                    </div>
+                    <div class="db-notifications">
+                        <button class="db-bell-btn" id="dbBellButton" onclick="triggerSimulatorEvent()" title="Simular nuevo pedido entrante">
+                            <i data-lucide="bell" style="width: 20px; height: 20px;"></i>
+                            <div class="db-bell-dot"></div>
+                        </button>
+                        <span style="font-size: 13px; font-weight: 700; color: var(--rappi-black);">Merchant Online</span>
+                        <div style="width: 8px; height: 8px; border-radius: 50%; background: #10B981; animation: pulse-dot-red 1.5s infinite;"></div>
+                    </div>
+                </div>
+
+                <!-- VIEW: DASHBOARD (MAIN) -->
+                <div class="db-view active" id="dbView-dashboard">
+                    <!-- KPI Grid -->
+                    <div class="db-kpi-grid">
+                        <!-- Card 1 -->
+                        <div class="db-kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Pedidos Activos</span>
+                                <div class="kpi-icon kpi-icon-red"><i data-lucide="package-open" style="width: 16px; height: 16px;"></i></div>
+                            </div>
+                            <div class="kpi-val" id="kpi-active-orders">32</div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend-up"><i data-lucide="trending-up" style="width: 12px; height: 12px; display:inline;"></i> +12% vs ayer</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Card 2 -->
+                        <div class="db-kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Ventas del Día</span>
+                                <div class="kpi-icon kpi-icon-red"><i data-lucide="dollar-sign" style="width: 16px; height: 16px;"></i></div>
+                            </div>
+                            <div class="kpi-val" id="kpi-sales">S/ 2,480.00</div>
+                            <div class="kpi-footer">
+                                <span class="kpi-trend-up"><i data-lucide="trending-up" style="width: 12px; height: 12px; display:inline;"></i> +18% vs ayer</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="db-kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Tiempo Promedio</span>
+                                <div class="kpi-icon kpi-icon-yellow"><i data-lucide="clock" style="width: 16px; height: 16px;"></i></div>
+                            </div>
+                            <div class="kpi-val" id="kpi-avg-time">28 min</div>
+                            <div class="kpi-footer">
+                                <span style="color:#10B981; font-weight:700;">-4m de optimización</span>
+                            </div>
+                        </div>
+
+                        <!-- Card 4 -->
+                        <div class="db-kpi-card">
+                            <div class="kpi-header">
+                                <span class="kpi-title">Motorizados Activos</span>
+                                <div class="kpi-icon kpi-icon-red"><i data-lucide="bike" style="width: 16px; height: 16px;"></i></div>
+                            </div>
+                            <div class="kpi-val" id="kpi-active-drivers">7</div>
+                            <div class="kpi-footer">
+                                <span style="color:var(--text-secondary);">3 en camino</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Split Panel (Recent Orders + Live map / activity) -->
+                    <div class="db-grid-split">
+                        <!-- Recent Orders Panel -->
+                        <div class="db-panel">
+                            <div class="panel-header">
+                                <h3>Comandas Recientes</h3>
+                                <button class="panel-action-btn" onclick="switchDashboardTab('pedidos')">Ver todos</button>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="orders-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Código</th>
+                                            <th>Cliente</th>
+                                            <th>Dirección</th>
+                                            <th>Estado</th>
+                                            <th>Repartidor</th>
+                                            <th>Total</th>
+                                            <th>Acción</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dbDashboardTableBody">
+                                        <!-- Rendered dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Live Tracking Map Panel -->
+                        <div class="db-panel">
+                            <div class="panel-header">
+                                <h3>Rastreo del Repartidor (Ruta)</h3>
+                                <div style="display:flex; align-items:center; gap:6px;">
+                                    <div style="width: 8px; height: 8px; border-radius: 50%; background: #1E90FF; animation: pulse-dot-blue 1.5s infinite;"></div>
+                                    <span style="font-size:11px; font-weight:700; color:var(--text-secondary);">GPS Conectado</span>
+                                </div>
+                            </div>
+                            
+                            <!-- City Street Map Vector SVG -->
+                            <div class="map-panel" style="margin-bottom: 20px;">
+                                <svg class="map-svg" viewBox="0 0 100 100">
+                                    <!-- Streets grid paths -->
+                                    <path d="M 10 10 L 90 10 M 10 50 L 90 50 M 10 90 L 90 90 M 10 10 L 10 90 M 50 10 L 50 90 M 90 10 L 90 90" stroke="#EDEDF3" stroke-width="3" />
+                                    <!-- Route Path -->
+                                    <path id="mapRoutePath" class="map-route-line" d="M 10 10 L 50 10 L 50 50 L 90 50" fill="none" stroke="var(--rappi-red)" stroke-dasharray="4" stroke-width="2" />
+                                    <!-- Client delivery point pin -->
+                                    <circle class="map-client-pin" cx="90" cy="50" r="4" fill="var(--rappi-black)" />
+                                    <!-- Courier delivery locator dot (Animate in app.js) -->
+                                    <circle id="mapCourierDot" class="map-courier-dot" cx="10" cy="10" r="4" />
+                                </svg>
+                            </div>
+
+                            <!-- Live Activity Log -->
+                            <div class="timeline-feed" id="liveActivityTimeline">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: PEDIDOS -->
+                <div class="db-view" id="dbView-pedidos">
+                    <div class="panel-header" style="margin-bottom: 20px;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 800;">Panel de Comandas</h3>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Recibe pedidos e inicia la preparación.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="simulateNewOrderIncoming()" style="padding: 8px 16px; font-size:12px;">
+                            <i data-lucide="plus" style="width: 14px; height: 14px;"></i> Ingresar Pedido
+                        </button>
+                    </div>
+                    <div class="db-panel">
+                        <div class="table-wrapper">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Cliente</th>
+                                        <th>Dirección</th>
+                                        <th>Estado</th>
+                                        <th>Repartidor</th>
+                                        <th>Total</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dbFullTableBody">
+                                    <!-- Rendered dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: CLIENTES -->
+                <div class="db-view" id="dbView-clientes">
+                    <div class="panel-header" style="margin-bottom: 20px;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 800;">Directorio de Clientes</h3>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Clientes registrados que compran mediante la plataforma.</p>
+                        </div>
+                    </div>
+                    <div class="details-grid" id="dbClientesGrid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- VIEW: PRODUCTOS -->
+                <div class="db-view" id="dbView-productos">
+                    <div class="panel-header" style="margin-bottom: 20px;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 800;">Carta y Stock del Restaurante</h3>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Edita platos, precios y añade unidades ficticias al carrito.</p>
+                        </div>
+                    </div>
+                    <div class="details-grid" id="dbProductsGrid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- VIEW: REPARTIDORES -->
+                <div class="db-view" id="dbView-repartidores">
+                    <div class="panel-header" style="margin-bottom: 20px;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 800;">Flota Logística</h3>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Control de tiempos y repartos de tu flota DeliveryFlow.</p>
+                        </div>
+                    </div>
+                    <div class="details-grid" id="dbRepartidoresGrid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- VIEW: PAGOS -->
+                <div class="db-view" id="dbView-pagos">
+                    <div class="panel-header" style="margin-bottom: 20px;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 800;">Cierre de Caja y Pagos</h3>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Audita los importes cobrados según el método de pago seleccionado.</p>
+                        </div>
+                    </div>
+                    <div class="db-panel">
+                        <div class="table-wrapper">
+                            <table class="orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Pedido</th>
+                                        <th>Cliente</th>
+                                        <th>Método de Pago</th>
+                                        <th>Estado de Cobro</th>
+                                        <th>Monto Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dbPagosTableBody">
+                                    <!-- Rendered by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: REPORTES -->
+                <div class="db-view" id="dbView-reportes">
+                    <div class="panel-header" style="margin-bottom: 20px;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 800;">Estadísticas del Negocio</h3>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Información analítica agregada en gráficos interactivos.</p>
+                        </div>
+                    </div>
+                    <div class="reports-visuals">
+                        <div class="chart-card chart-card-full">
+                            <div class="chart-title">Facturación Diaria (S/)</div>
+                            <div class="bar-chart-container">
+                                <div class="bar-wrapper">
+                                    <div class="bar-column" style="height: 42%;" data-value="S/ 1,200"></div>
+                                    <div class="bar-label">Lun</div>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar-column" style="height: 56%;" data-value="S/ 1,650"></div>
+                                    <div class="bar-label">Mar</div>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar-column" style="height: 49%;" data-value="S/ 1,440"></div>
+                                    <div class="bar-label">Mie</div>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar-column" style="height: 68%;" data-value="S/ 2,100"></div>
+                                    <div class="bar-label">Jue</div>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar-column" style="height: 82%;" data-value="S/ 2,550"></div>
+                                    <div class="bar-label">Vie</div>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar-column" style="height: 98%;" data-value="S/ 2,940"></div>
+                                    <div class="bar-label">Sab</div>
+                                </div>
+                                <div class="bar-wrapper">
+                                    <div class="bar-column" style="height: 92%;" data-value="S/ 2,700"></div>
+                                    <div class="bar-label">Dom</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VIEW: CONFIGURACIÓN -->
+                <div class="db-view" id="dbView-configuracion">
+                    <div class="panel-header" style="margin-bottom: 20px;">
+                        <div>
+                            <h3 style="font-size: 18px; font-weight: 800;">Ajustes de Integración</h3>
+                            <p style="font-size: 12px; color: var(--text-secondary);">Configuración operativa general de DeliveryFlow.</p>
+                        </div>
+                    </div>
+                    <div class="db-panel" style="font-size:13px;">
+                        <p style="margin-bottom: 12px;"><strong>Frecuencia del Mapa:</strong> Actualización de geolocalización cada 10 segundos.</p>
+                        <p style="margin-bottom: 12px;"><strong>Asignación Automática:</strong> Habilitado para motorizados Prime con calificación mayor a 4.5.</p>
+                        <p style="margin-bottom: 12px;"><strong>Impresión Automática:</strong> Envío inmediato de comanda a ticketera térmica en cocina.</p>
+                        <button class="btn btn-primary" onclick="alert('Configuración guardada!')" style="padding: 10px 20px; font-size:12px;">Guardar Ajustes</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       5. SECCIÓN FLUJO DEL PEDIDO (NEON GLOW BAR)
+       ========================================================================== -->
+    <section class="flow-section" id="flow">
+        <div class="section-header reveal">
+            <span class="badge badge-light">Rastreador en vivo</span>
+            <h2>Flujo de Entrega: Del Pedido a la Mesa</h2>
+            <p>Observa cómo progresa un pedido. Haz clic en las etapas de abajo y mira cómo el motorizado DeliveryFlow se desplaza.</p>
+        </div>
+
+        <div class="stepper-container reveal">
+            <div class="stepper-progress">
+                <div class="stepper-bar" id="stepperBar"></div>
+                <!-- Dynamic Neon Glow Progress Trail -->
+                <div class="stepper-glow-bar" id="stepperGlowBar"></div>
+                <!-- Dynamic Bike Tracker Icon -->
+                <div class="bike-tracker" id="bikeTracker">
+                    <i data-lucide="bike" style="width: 18px; height: 18px;"></i>
+                </div>
+            </div>
+            
+            <div class="stepper-steps">
+                <!-- Step 1 -->
+                <div class="step-item completed" onclick="animateStepper(1)">
+                    <div class="step-node">
+                        <span>1</span>
+                    </div>
+                    <div class="step-title">Ingresado</div>
+                    <div class="step-desc">Se registra el pedido del cliente.</div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="step-item completed" onclick="animateStepper(2)">
+                    <div class="step-node">
+                        <span>2</span>
+                    </div>
+                    <div class="step-title">Comanda</div>
+                    <div class="step-desc">Cocina aprueba y recibe la orden.</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-item completed" onclick="animateStepper(3)">
+                    <div class="step-node">
+                        <span>3</span>
+                    </div>
+                    <div class="step-title">Cocción</div>
+                    <div class="step-desc">El plato se elabora y empaca caliente.</div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-item active" onclick="animateStepper(4)">
+                    <div class="step-node">
+                        <span>4</span>
+                    </div>
+                    <div class="step-title">Asignación</div>
+                    <div class="step-desc">Se vincula con el motorizado más cercano.</div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-item" onclick="animateStepper(5)">
+                    <div class="step-node">
+                        <span>5</span>
+                    </div>
+                    <div class="step-title">En camino</div>
+                    <div class="step-desc">El repartidor conduce hacia la dirección.</div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="step-item" onclick="animateStepper(6)">
+                    <div class="step-node">
+                        <span>6</span>
+                    </div>
+                    <div class="step-title">Entregado</div>
+                    <div class="step-desc">El comensal recibe su comida con éxito.</div>
+                </div>
+
+                <!-- Step 7 -->
+                <div class="step-item" onclick="animateStepper(7)">
+                    <div class="step-node">
+                        <span>7</span>
+                    </div>
+                    <div class="step-title">Liquidado</div>
+                    <div class="step-desc">Se archivan los cobros en el dashboard.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       5.5. NEW SECTION: SOCIOS DE ÉXITO (TESTIMONIALS WITH REAL PORTRAITS)
+       ========================================================================== -->
+    <section class="testimonials-section" id="testimonials" style="padding: 80px 6%; background: var(--rappi-grey-bg); position:relative; overflow:hidden;">
+        <div class="section-header reveal">
+            <span class="badge badge-light">Casos de Uso</span>
+            <h2>Nuestros Socios de Éxito</h2>
+            <p>Conoce la opinión de dueños de restaurantes y dark kitchens que confían su logística diaria a DeliveryFlow.</p>
+        </div>
+
+        <div class="testimonials-grid reveal" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 900px; margin: 0 auto;">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card-outside" style="background:var(--rappi-white); border-radius: 20px; padding: 32px; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); display:flex; gap:20px; align-items:flex-start;">
+                <img src="assets/avatar_client1.png" alt="Ana Torres" style="width: 60px; height: 60px; border-radius:50%; object-fit:cover; border: 2px solid var(--rappi-red);">
+                <div>
+                    <div style="display:flex; gap:2px; color:var(--rappi-yellow); margin-bottom:8px;">
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                    </div>
+                    <p style="font-size:13px; line-height:1.6; font-style:italic; margin-bottom:12px; color:var(--text-primary);">"DeliveryFlow transformó la velocidad de nuestro despacho. Anteriormente perdíamos comandas escritas a mano, ahora todo entra directo a cocina e imprimimos comanda en segundos. ¡El rastreo del repartidor en camino es asombroso!"</p>
+                    <h4 style="font-size:14px; font-weight:800; color:var(--rappi-black);">Ana Torres</h4>
+                    <span style="font-size:11px; color:var(--text-secondary); font-weight:600;">Fundadora de Rustica Local, Miraflores</span>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card-outside" style="background:var(--rappi-white); border-radius: 20px; padding: 32px; border: 1px solid var(--border-light); box-shadow: var(--shadow-soft); display:flex; gap:20px; align-items:flex-start;">
+                <img src="assets/avatar_client2.png" alt="Marco Díaz" style="width: 60px; height: 60px; border-radius:50%; object-fit:cover; border: 2px solid var(--rappi-red);">
+                <div>
+                    <div style="display:flex; gap:2px; color:var(--rappi-yellow); margin-bottom:8px;">
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                        <i data-lucide="star" style="width:14px; height:14px; fill:currentColor;"></i>
+                    </div>
+                    <p style="font-size:13px; line-height:1.6; font-style:italic; margin-bottom:12px; color:var(--text-primary);">"La asignación de motorizados en ruta y el control de caja diario es exactamente lo que necesitábamos. Ya no tenemos pérdidas en caja por cobros erróneos de Yape o efectivo. Altamente recomendado para locales corporativos."</p>
+                    <h4 style="font-size:14px; font-weight:800; color:var(--rappi-black);">Marco Díaz</h4>
+                    <span style="font-size:11px; color:var(--text-secondary); font-weight:600;">Gerente Operativo de Burgers Central</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       6. SECCIÓN REPORTES Y MÉTRICAS
+       ========================================================================== -->
+    <section class="reports-section" id="reports">
+        <div class="reports-grid">
+            <div class="reports-content reveal">
+                <span class="badge badge-light">Inteligencia Comercial</span>
+                <h2>Reportes concisos para expandir tus ventas</h2>
+                <p>Identifica tus fortalezas logísticas y horas con mayor volumen para planificar las compras del restaurante de forma inteligente.</p>
+                
+                <div class="reports-bullets">
+                    <div class="report-bullet-item">
+                        <div class="report-bullet-check"><i data-lucide="check" style="width: 12px; height: 12px;"></i></div>
+                        <div>
+                            <h4>Los Platos Más Solicitados</h4>
+                            <p>Mapea cuáles son las opciones preferidas del menú de comensales.</p>
+                        </div>
+                    </div>
+                    <div class="report-bullet-item">
+                        <div class="report-bullet-check"><i data-lucide="check" style="width: 12px; height: 12px;"></i></div>
+                        <div>
+                            <h4>Eficiencia en Despachos</h4>
+                            <p>Registra qué repartidores cumplen con los tiempos estipulados.</p>
+                        </div>
+                    </div>
+                    <div class="report-bullet-item">
+                        <div class="report-bullet-check"><i data-lucide="check" style="width: 12px; height: 12px;"></i></div>
+                        <div>
+                            <h4>Auditoría de Saldos de Caja</h4>
+                            <p>Cuadra los ingresos con los informes emitidos por el portal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reports-visuals reveal" style="transition-delay: 150ms;">
+                <!-- Product Ranking Card -->
+                <div class="chart-card">
+                    <div class="chart-title">Ranking de Platos</div>
+                    <div class="ranking-list" id="reportProductRanking">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Driver Ranking Card -->
+                <div class="chart-card">
+                    <div class="chart-title">Rendimiento Motorizados</div>
+                    <div class="ranking-list" id="reportDriverRanking">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Donut Chart Card -->
+                <div class="chart-card chart-card-full">
+                    <div class="chart-title">Pedidos por Estado</div>
+                    <div class="donut-chart-box">
+                        <div class="donut-svg-wrapper">
+                            <svg viewBox="0 0 36 36" style="width: 80px; height: 80px;">
+                                <circle cx="18" cy="18" r="15.915" fill="none" stroke="#EDEDF3" stroke-width="6"></circle>
+                                
+                                <circle class="donut-segment" cx="18" cy="18" r="15.915" fill="none" stroke="var(--rappi-red)" stroke-width="6" stroke-dasharray="60 40" stroke-dashoffset="25" title="Entregado: 60%"></circle>
+                                <circle class="donut-segment" cx="18" cy="18" r="15.915" fill="none" stroke="#1E90FF" stroke-width="6" stroke-dasharray="25 75" stroke-dashoffset="65" title="Preparación: 25%"></circle>
+                                <circle class="donut-segment" cx="18" cy="18" r="15.915" fill="none" stroke="var(--rappi-yellow)" stroke-width="6" stroke-dasharray="15 85" stroke-dashoffset="40" title="Pendiente: 15%"></circle>
+                            </svg>
+                            <div class="donut-center-text">
+                                <h4 id="donutCenterVal">164</h4>
+                                <span>Total</span>
+                            </div>
+                        </div>
+                        <div class="donut-legend">
+                            <div class="legend-item" onclick="highlightDonutState('entregado')">
+                                <div class="legend-color" style="background: var(--rappi-red);"></div>
+                                <span>Entregados (60%)</span>
+                            </div>
+                            <div class="legend-item" onclick="highlightDonutState('preparacion')">
+                                <div class="legend-color" style="background: #1E90FF;"></div>
+                                <span>En Cocina (25%)</span>
+                            </div>
+                            <div class="legend-item" onclick="highlightDonutState('pendiente')">
+                                <div class="legend-color" style="background: var(--rappi-yellow);"></div>
+                                <span>Pendientes (15%)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       7. SECCIÓN BENEFICIOS
+       ========================================================================== -->
+    <section class="benefits-section" id="benefits">
+        <div class="section-header reveal">
+            <span class="badge badge-light">Impacto Real</span>
+            <h2>Beneficios inmediatos para tu local</h2>
+            <p>La digitalización operativa permite agilizar comanda y motorizados reduciendo el índice de reclamos.</p>
+        </div>
+
+        <div class="benefits-grid reveal">
+            <div class="benefit-card">
+                <span class="benefit-num">-40%</span>
+                <h3>Menos demoras</h3>
+                <p>El pedido viaja directo a cocina sin esperas, optimizando el despacho en comanda.</p>
+            </div>
+            
+            <div class="benefit-card">
+                <span class="benefit-num">+Control</span>
+                <h3>Monitoreo en Ruta</h3>
+                <p>Evita los reclamos de "¿dónde viene?" conociendo la posición y estado del repartidor.</p>
+            </div>
+
+            <div class="benefit-card">
+                <span class="benefit-num">+Orden</span>
+                <h3>Datos centralizados</h3>
+                <p>Consolida inventario, facturación, comandas y motorizados en un solo portal.</p>
+            </div>
+
+            <div class="benefit-card">
+                <span class="benefit-num">+Ventas</span>
+                <h3>Análisis Comercial</h3>
+                <p>Visualiza qué días y horas son los de mayor facturación para coordinar tus insumos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       8. SECCIÓN CTA FINAL
+       ========================================================================== -->
+    <section class="cta-section">
+        <div class="cta-container reveal">
+            <h2>Moderniza el delivery de tu comida con el mejor estándar tecnológico</h2>
+            <p>Rastrea comanda, coordina motorizados y obtén reportes exactos. Pásate hoy mismo al flujo inteligente de DeliveryFlow.</p>
+            
+            <div class="cta-bullets">
+                <div class="cta-bullet">
+                    <i data-lucide="check-circle" style="width: 14px; height: 14px;"></i>
+                    <span>Completamente Cloud</span>
+                </div>
+                <div class="cta-bullet">
+                    <i data-lucide="zap" style="width: 14px; height: 14px; fill: var(--rappi-yellow); color: var(--rappi-yellow);"></i>
+                    <span>Trazabilidad en vivo</span>
+                </div>
+                <div class="cta-bullet">
+                    <i data-lucide="trending-up" style="width: 14px; height: 14px;"></i>
+                    <span>Mayor rentabilidad</span>
+                </div>
+            </div>
+
+            <div class="cta-actions">
+                <button class="btn btn-secondary" onclick="triggerAccessModal()">
+                    Solicitar Demo
+                    <i data-lucide="chevron-right" style="width: 16px; height: 16px;"></i>
+                </button>
+                <button class="btn btn-outline" onclick="scrollToElement('dashboard')" style="border-color: var(--rappi-white); color: var(--rappi-white);">
+                    Ver Interfaz
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <a href="#" class="logo" style="margin-bottom: 12px;">
+                    <img src="assets/brand_logo.png" alt="Logo">
+                    <span>Delivery<span class="gradient-text-red">Flow</span></span>
+                </a>
+                <p>El portal SaaS definitivo para la gestión inteligente del delivery en restaurantes y cocinas.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#hero">Inicio</a></li>
+                    <li><a href="#modules">Módulos</a></li>
+                    <li><a href="#dashboard">Demo Dashboard</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Soporte</h4>
+                <ul>
+                    <li><a href="javascript:void(0)" onclick="switchDashboardTab('pedidos')">Comandas</a></li>
+                    <li><a href="javascript:void(0)" onclick="switchDashboardTab('repartidores')">Motorizados</a></li>
+                    <li><a href="javascript:void(0)" onclick="switchDashboardTab('reportes')">Ventas</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="mailto:soporte@deliveryflow.app">soporte@deliveryflow.app</a></li>
+                    <li><a href="tel:+51999888777">+51 999 888 777</a></li>
+                    <li><a href="#">Miraflores, Lima</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 DeliveryFlow. Reservados todos los derechos. Demostración de interfaz comercial.</span>
+            <div style="display: flex; gap: 16px;">
+                <a href="#" style="color: var(--text-secondary); text-decoration: none;">Términos</a>
+                <a href="#" style="color: var(--text-secondary); text-decoration: none;">Privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide Icons Library (via CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
